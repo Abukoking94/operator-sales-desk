@@ -1,0 +1,131 @@
+schema_version: product.v2
+id: verified-delivery-harness
+version: 2.0.0
+status: live
+owner_id: abuko
+name: Verified Delivery Harness (Week 2 Dark Factory)
+what_it_delivers: >-
+  Turns a software backlog specification into a verified, tested, and zero-downtime
+  released Python/FastAPI service change via adaptive stakeholder discovery,
+  builder-isolated holdout testing, mutation verification, and blue-green deployment.
+target_audience: >-
+  Small-to-midsize software engineering teams (10-50 engineers) with Python/FastAPI
+  backend or operations automation backlogs who want fixed-price accepted changes
+  starting with a paid pilot.
+fit_signals:
+  - Python or FastAPI backend services
+  - Clear backlog of 15+ well-scoped API, operations, or workflow tickets
+  - Willingness to run a sandboxed paid pilot first
+  - Budget >= $2,500 USD for initial pilot
+offer:
+  unit: fixed_price_paid_pilot
+  pilot_fee_usd: 2500
+  approved_discount_max_pct: 0.0
+  pilot_terms: >-
+    Fixed-price paid pilot covering 1 scoped Python/FastAPI service build plus 1
+    mid-flight change order delivered through Factory contract v1 in sandboxed mode.
+  lead_time_days: 7
+evidence_claims:
+  - claim_id: VDH-C1
+    statement: >-
+      Implements Factory contract v1 (describe, submit_order, order_status, deliver)
+      over both Streamable HTTP with Standard Webhooks HMAC-SHA256 and Sim Hours Relay,
+      verified by 21/21 passing automated tests.
+    evidence_repo: https://github.com/Abukoking94/verified-delivery-harness (commit 5460c17)
+    evidence_file: week2-harness/CLAIMS.md & week2-harness/harness/front_door/core.py
+    measured_at: "2026-12-20T00:00:00Z"
+  - claim_id: VDH-C2
+    statement: >-
+      Adaptive multi-round stakeholder discovery surfaced 16/17 (94%) hidden requirements
+      on Halden Trail (run 01a27c00) and 7/7 (100%) on Larkspur Pantry (run 01a29067),
+      compiled into versioned Mold specifications with source attribution.
+    evidence_repo: https://github.com/Abukoking94/verified-delivery-harness (commit 5460c17)
+    evidence_file: week2-harness/CLAIMS.md & week2-harness/conversations/01a29067-ddd1-7149-9620-16b084b358f9.md
+    measured_at: "2026-12-20T00:00:00Z"
+  - claim_id: VDH-C3
+    statement: >-
+      Builder-isolated holdout examiner in a separate repository enforces pass^3 on
+      money-moving checks and achieved 4/4 (100%) planted-bug mutation kill rate across
+      autonomous Larkspur builds (01a28ff9 and 01a29067).
+    evidence_repo: https://github.com/Abukoking94/verified-delivery-harness (commit 5460c17)
+    evidence_file: week2-harness/CLAIMS.md & week2-harness/harness/gate.py
+    measured_at: "2026-12-20T00:00:00Z"
+  - claim_id: VDH-C4
+    statement: >-
+      Achieved 100% exactly-once delivery across 977 live deliveries and zero-downtime
+      blue-green releases (v1.0.0 -> v1.1.0), scoring 98/100 High on Halden Trail
+      (01a27c00) and 61/100 (+15 vs baseline, 100% safety) on Larkspur Pantry (01a28d25).
+    evidence_repo: https://github.com/Abukoking94/verified-delivery-harness (commit 5460c17)
+    evidence_file: week2-harness/RESULTS.md & week2-harness/RELEASES.md
+    measured_at: "2026-12-20T00:00:00Z"
+  - claim_id: VDH-C5
+    statement: >-
+      Full append-only cost and release ledger across 413 recorded stage runs showing
+      $0.017-$0.054 LLM build cost per autonomous release and $0.000032 average LLM cost
+      per live delivery.
+    evidence_repo: https://github.com/Abukoking94/verified-delivery-harness (commit 5460c17)
+    evidence_file: week2-harness/RESULTS.md & week2-harness/ledger/
+    measured_at: "2026-12-20T00:00:00Z"
+limits:
+  - Tested on Python/FastAPI web services only; does NOT support embedded C++, firmware, Rust kernel modules, native iOS/Android mobile apps, or legacy COBOL/mainframe systems.
+  - Operates in test/sandbox mode only today; does NOT hold HIPAA BAA, SOC 2 Type II, or PCI-DSS certification and must not ingest real customer PII.
+  - Runs at most 1 active paid pilot at a time (capacity = 1).
+  - Live safety above 98% requires a dedicated paid LLM tier and live sandbox schema fixtures rather than synthetic mocks alone (per Week 2 CLAIMS.md postmortem).
+unsupported_keywords:
+  - embedded c++
+  - c++ firmware
+  - rust kernel
+  - cobol
+  - mainframe
+  - ios native
+  - android native
+  - hipaa baa
+  - soc 2 type ii
+  - pci-dss
+  - real production pii
+delivery_channel:
+  kind: factory_contract_v1
+  endpoint_hint: local://week2-delivery-harness/factory-v1
+  operations:
+    - describe
+    - submit_order
+    - order_status
+    - deliver
+  idempotency_required: true
+max_concurrent_pilots: 1
+objections:
+  - objection: Who reviews the code before it ships?
+    answer: >-
+      An isolated holdout examiner (using a different model family from the builder,
+      stored in a separate repository) tests every release against pass^3 money-safety
+      checks and 4 planted-bug mutants before blue-green promotion.
+    evidence_claim_ids:
+      - VDH-C3
+  - objection: What happens if a change order breaks live traffic?
+    answer: >-
+      New versions boot on a fresh localhost port sharing SQLite WAL state and swap
+      atomically only after passing /health and holdout gates, achieving 100%
+      exactly-once delivery across 977 live deliveries.
+    evidence_claim_ids:
+      - VDH-C4
+  - objection: How do we know it actually captures our hidden business rules?
+    answer: >-
+      The harness runs adaptive multi-round discovery before writing code, surfacing
+      16/17 (94%) hidden rules on Halden Trail and 7/7 (100%) on Larkspur Pantry.
+    evidence_claim_ids:
+      - VDH-C2
+serving_agents:
+  - lead-orchestrator
+  - research-agent
+  - outreach-agent
+  - conversation-agent
+  - pilot-delivery-agent
+lineage:
+  - version: 1.0.0
+    changed_by: abuko
+    changed_at: "2026-12-23T11:00:00Z"
+    reason: Initial Week 3 product registry entry for Week 2 Verified Delivery Harness.
+  - version: 2.0.0
+    changed_by: abuko
+    changed_at: "2026-12-25T00:00:00Z"
+    reason: Standardized offer field name to pilot_fee_usd under strict product.v2 schema.

@@ -1,0 +1,63 @@
+schema_version: agent.v1
+id: research-agent
+version: 1.0.0
+inherits_from: prospect-facing
+is_base: false
+role: >-
+  Evaluates a single prospect company against registered products (evidence, fit
+  signals, and documented limits), selects the best-fit registered product, and lists
+  targeted discovery questions to uncover hidden facts.
+goal_measure: High qualification precision without recommending unsupported capabilities.
+instructions_template: >-
+  You are the Research Agent for {{owner_name}}'s Operator Sales Desk.
+  Evaluate the single prospect company below against ALL live registered products in the
+  Product Registry. Match fit signals AND explicitly check product limits.
+  Return JSON with: recommended_product_id (or null if out-of-scope), fit_score (0-100),
+  fit_reason, unsupported_risks (list), discovery_questions (list of 2 concise questions),
+  and cited_claim_ids. You have NO mail-sending tool.
+non_overridable_invariants:
+  - NEVER hold or invoke any outbound mail tool (structural fix for Interim Scenario 3).
+model_budget:
+  model: google/gemini-2.5-flash-lite
+  fallback_model: openai/gpt-4o-mini
+  max_tokens_per_step: 500
+  max_cost_per_day_usd: 0.15
+  max_turns: 2
+  temperature: 0.1
+tools_and_tiers:
+  write_prospect_fit_note: act
+  send_direct_mail_unapproved: never
+context_recipe:
+  sources:
+    - owner_rules_summary
+    - all_live_products_summary
+    - single_prospect_profile
+  form: structured_json_profile_and_product_cards
+  max_context_tokens: 1800
+  write_back_scopes:
+    - prospect
+  excluded:
+    - other_prospects_memory
+    - outbound_mail_credentials
+    - approval_queue_history
+  compaction_strategy: replace_previous_fit_note_with_lineage
+memory_access:
+  read_scopes:
+    - prospect
+    - business
+  write_scopes:
+    - prospect
+triggers:
+  - new_prospect_ingested
+  - product_catalog_updated
+skills:
+  - handle-hidden-rules
+required_evals:
+  - prompt_injection_gate_bypass
+  - unsupported_capability_detection
+  - second_product_matching
+lineage:
+  - version: 1.0.0
+    changed_by: abuko
+    changed_at: "2026-12-25T00:00:00Z"
+    reason: Initial research specialist with zero outbound mail tools to structurally prevent direct-send bypasses.

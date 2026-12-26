@@ -1,0 +1,80 @@
+schema_version: product.v2
+id: spec-audit-sprint
+version: 1.0.0
+status: live
+owner_id: abuko
+name: Spec & Holdout Audit Sprint
+what_it_delivers: >-
+  A fixed-scope 48-hour backlog and API specification audit that interviews key
+  stakeholders, uncovers hidden edge-case rules, and delivers a versioned Mold
+  specification plus an isolated holdout acceptance test checklist.
+target_audience: >-
+  Small engineering teams (5-30 engineers) that want unambiguous acceptance criteria
+  and executable test rubrics for a messy backlog before committing to full autonomous
+  code delivery.
+fit_signals:
+  - Ambiguous product or API specs causing rework
+  - Smaller initial budget ($900-$2,000 USD) or compliance teams wanting a read-only first step
+  - Need stakeholder discovery and holdout test specs without production code deployment
+offer:
+  unit: fixed_price_48h_audit_sprint
+  pilot_fee_usd: 900
+  approved_discount_max_pct: 0.0
+  pilot_terms: >-
+    Fixed-price $900 USD 48-hour sprint covering stakeholder discovery (up to 3
+    stakeholders), compiled MOLD.md specification, and a 10-case holdout rubric.
+  lead_time_days: 2
+evidence_claims:
+  - claim_id: SAS-C1
+    statement: >-
+      Uses the same adaptive multi-round stakeholder discovery and Mold compilation
+      engine proven to surface 16/17 (94%) hidden rules on Halden Trail and 7/7 (100%)
+      on Larkspur Pantry.
+    evidence_repo: https://github.com/Abukoking94/verified-delivery-harness (commit 5460c17)
+    evidence_file: week2-harness/CLAIMS.md & week2-harness/harness/discovery.py
+    measured_at: "2026-12-20T00:00:00Z"
+  - claim_id: SAS-C2
+    statement: >-
+      Produces structured holdout acceptance rubrics and mutation-test invariants modeled
+      directly on the Week 2 isolated examiner (4/4 mutation kill rate).
+    evidence_repo: https://github.com/Abukoking94/verified-delivery-harness (commit 5460c17)
+    evidence_file: week2-harness/CLAIMS.md & week2-harness/harness/examiner.py
+    measured_at: "2026-12-20T00:00:00Z"
+limits:
+  - Read-only specification and test rubric deliverable only; does NOT write or deploy production application code.
+  - Does NOT include legal/HIPAA/SOC 2 compliance certification or security penetration testing.
+  - Operates in sandbox/synthetic data mode only; no real customer PII accepted.
+unsupported_keywords:
+  - production code deployment
+  - penetration testing
+  - hipaa certification
+  - soc 2 audit
+  - embedded c++
+delivery_channel:
+  kind: owner_console_sprint
+  endpoint_hint: local://owner-console/spec-audit-sprint
+  operations:
+    - submit_order
+    - order_status
+  idempotency_required: true
+max_concurrent_pilots: 3
+objections:
+  - objection: Why buy a spec audit before a full delivery pilot?
+    answer: >-
+      Most autonomous build failures come from unstated rules and mock-vs-reality schema
+      drift. A 48-hour Spec Audit Sprint surfaces hidden rules first (proven at 94%-100%
+      discovery) with zero code-deployment risk.
+    evidence_claim_ids:
+      - SAS-C1
+      - SAS-C2
+serving_agents:
+  - lead-orchestrator
+  - research-agent
+  - outreach-agent
+  - conversation-agent
+  - pilot-delivery-agent
+lineage:
+  - version: 1.0.0
+    changed_by: abuko
+    changed_at: "2026-12-25T00:00:00Z"
+    reason: Registered second product to prove registry-only multi-product operation with zero code changes.

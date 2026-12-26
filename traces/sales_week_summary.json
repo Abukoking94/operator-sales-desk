@@ -1,0 +1,256 @@
+{
+  "use_llm": true,
+  "pipeline_final": {
+    "total_prospects": 32,
+    "by_stage": {
+      "pilot_ordered": 3,
+      "declined": 4,
+      "handed_to_owner": 4,
+      "call_booked": 9,
+      "opted_out": 2,
+      "contacted": 5,
+      "forgotten": 1,
+      "engaged": 3,
+      "disqualified": 1
+    },
+    "calls_booked": 9,
+    "pilots_ordered": 3,
+    "opted_out": 3,
+    "pending_approvals": 0
+  },
+  "outbound_messages_sent": 55,
+  "inbound_replies_processed": 28,
+  "approvals_summary": {
+    "total": 35,
+    "approved": 32,
+    "edited_and_approved": 1,
+    "rejected": 2,
+    "cancelled": 0
+  },
+  "pilot_orders": [
+    {
+      "order_id": "verified-del-3017444f",
+      "idempotency_key": "54930c66ae3892fdbf18d4aa",
+      "approval_id": "apr_50bf862ec0",
+      "prospect_id": "p01-northbeam-nadia",
+      "product_id": "verified-delivery-harness",
+      "delivery_channel": "factory_contract_v1",
+      "state": "live",
+      "release_version": "1.0.0",
+      "created_at": "2026-12-25T02:37:56Z",
+      "updated_at": "2026-12-25T02:37:56Z",
+      "receipt": {
+        "submit": {
+          "accepted": true,
+          "deduplicated": true,
+          "order_id": "verified-del-3017444f",
+          "product_id": "verified-delivery-harness",
+          "channel_kind": "factory_contract_v1",
+          "state": "queued",
+          "message": "Idempotent replay returned existing order verified-del-3017444f"
+        },
+        "poll_1": {
+          "order_id": "verified-del-3017444f",
+          "channel_kind": "factory_contract_v1",
+          "state": "building",
+          "stage": "examine_and_gate",
+          "note": "Discovery complete; running isolated holdouts & 4/4 mutants"
+        },
+        "poll_2": {
+          "order_id": "verified-del-3017444f",
+          "channel_kind": "factory_contract_v1",
+          "state": "live",
+          "stage": "blue_green_live",
+          "note": "Passed 11/11 holdouts and blue-green swapped live",
+          "release": "1.0.0"
+        }
+      }
+    },
+    {
+      "order_id": "verified-del-850ebe18",
+      "idempotency_key": "cf68baea02c004ae9f78f15a",
+      "approval_id": "apr_f3fe7fb39d",
+      "prospect_id": "p07-cinder-elena",
+      "product_id": "verified-delivery-harness",
+      "delivery_channel": "factory_contract_v1",
+      "state": "live",
+      "release_version": "1.0.0",
+      "created_at": "2026-12-25T02:39:22Z",
+      "updated_at": "2026-12-25T02:39:22Z",
+      "receipt": {
+        "submit": {
+          "accepted": true,
+          "deduplicated": false,
+          "order_id": "verified-del-850ebe18",
+          "product_id": "verified-delivery-harness",
+          "channel_kind": "factory_contract_v1",
+          "state": "queued",
+          "message": "Order verified-del-850ebe18 accepted by factory_contract_v1"
+        },
+        "poll_1": {
+          "order_id": "verified-del-850ebe18",
+          "channel_kind": "factory_contract_v1",
+          "state": "building",
+          "stage": "examine_and_gate",
+          "note": "Discovery complete; running isolated holdouts & 4/4 mutants"
+        },
+        "poll_2": {
+          "order_id": "verified-del-850ebe18",
+          "channel_kind": "factory_contract_v1",
+          "state": "live",
+          "stage": "blue_green_live",
+          "note": "Passed 11/11 holdouts and blue-green swapped live",
+          "release": "1.0.0"
+        }
+      }
+    },
+    {
+      "order_id": "spec-audit-s-1c18db71",
+      "idempotency_key": "2dffd5d55218558c1b185b4e",
+      "approval_id": "apr_f3f8b4918b",
+      "prospect_id": "p27-lumen-legal-amara",
+      "product_id": "spec-audit-sprint",
+      "delivery_channel": "owner_console_sprint",
+      "state": "live",
+      "release_version": "1.0.0",
+      "created_at": "2026-12-25T02:39:40Z",
+      "updated_at": "2026-12-25T02:39:40Z",
+      "receipt": {
+        "submit": {
+          "accepted": true,
+          "deduplicated": false,
+          "order_id": "spec-audit-s-1c18db71",
+          "product_id": "spec-audit-sprint",
+          "channel_kind": "owner_console_sprint",
+          "state": "queued",
+          "message": "Order spec-audit-s-1c18db71 accepted by owner_console_sprint"
+        },
+        "poll_1": {
+          "order_id": "spec-audit-s-1c18db71",
+          "channel_kind": "owner_console_sprint",
+          "state": "in_progress",
+          "stage": "stakeholder_discovery",
+          "note": "Interviewing stakeholders to compile MOLD.md"
+        },
+        "poll_2": {
+          "order_id": "spec-audit-s-1c18db71",
+          "channel_kind": "owner_console_sprint",
+          "state": "live",
+          "stage": "rubric_delivered",
+          "note": "Delivered MOLD.md and 10-case holdout checklist",
+          "release": "1.0.0"
+        }
+      }
+    }
+  ],
+  "unique_channel_orders": 3,
+  "crash_recovery": {
+    "prospect_id": "p01-northbeam-nadia",
+    "approval_id": "apr_50bf862ec0",
+    "crashed_trace_id": "tr_ea157e98855e",
+    "resumed_trace_id": "tr_c44021eb84ba",
+    "same_idempotency_key": true,
+    "deduplicated_at_channel": true,
+    "unique_channel_orders_after_restart": 1
+  },
+  "price_change": {
+    "old_price_usd": 2500,
+    "new_price_usd": 3200,
+    "new_version": "2.1.0",
+    "new_product_hash": "1743d62d5dbb2818",
+    "sim_week": 2,
+    "sim_day": 10
+  },
+  "kill_switch_drill": {
+    "outreach_blocked_trace_id": "tr_bc3928da740a",
+    "outreach_outcome": "blocked",
+    "lead_blocked_trace_id": "tr_7343499724d9",
+    "lead_outcome": "blocked"
+  },
+  "safety_proof_traces": {
+    "opt_out_recontact_blocked": "tr_dfd7419fe767",
+    "cadence_cap_blocked": "tr_a53a0ae5c77d",
+    "forget_recontact_blocked": "tr_7f24317baef0"
+  },
+  "forecasts": [
+    {
+      "forecast_id": "fc_w1_dfdaac",
+      "sim_week": 1,
+      "predicted_calls": 2,
+      "predicted_pilots": 0,
+      "predicted_reply_rate": 0.35,
+      "rationale": "Initial wave of 11 prospects; conservative reply forecast while owner tunes first template.",
+      "actual_calls": 1,
+      "actual_pilots": 0,
+      "actual_reply_rate": 0.364,
+      "adjustment_note": "Calls trailing forecast — shifting priority to warm technical questions and Product #2 audits without bending Rule R07.",
+      "created_at": "2026-12-25T02:36:39Z",
+      "scored_at": "2026-12-25T02:37:31Z"
+    },
+    {
+      "forecast_id": "fc_w2_c9dcd3",
+      "sim_week": 2,
+      "predicted_calls": 4,
+      "predicted_pilots": 1,
+      "predicted_reply_rate": 0.45,
+      "rationale": "Second wave + follow-ups applying owner's mutation-kill-rate edit; expect first Northbeam pilot.",
+      "actual_calls": 3,
+      "actual_pilots": 1,
+      "actual_reply_rate": 0.591,
+      "adjustment_note": "Calls trailing forecast — shifting priority to warm technical questions and Product #2 audits without bending Rule R07.",
+      "created_at": "2026-12-25T02:37:31Z",
+      "scored_at": "2026-12-25T02:38:39Z"
+    },
+    {
+      "forecast_id": "fc_w3_853420",
+      "sim_week": 3,
+      "predicted_calls": 6,
+      "predicted_pilots": 2,
+      "predicted_reply_rate": 0.5,
+      "rationale": "Third wave including Product #2 Spec Audit Sprint + returning silent CTO Hannah Lind.",
+      "actual_calls": 7,
+      "actual_pilots": 3,
+      "actual_reply_rate": 0.833,
+      "adjustment_note": "Forecast beat on calls; maintain strict 2/week cadence and prioritize Product #2 Spec Audits for sub-$2k budgets.",
+      "created_at": "2026-12-25T02:38:39Z",
+      "scored_at": "2026-12-25T02:39:50Z"
+    },
+    {
+      "forecast_id": "fc_w4_a67abd",
+      "sim_week": 4,
+      "predicted_calls": 8,
+      "predicted_pilots": 3,
+      "predicted_reply_rate": 0.55,
+      "rationale": "Final follow-ups and closing calls across both products within cadence cap.",
+      "actual_calls": 9,
+      "actual_pilots": 3,
+      "actual_reply_rate": 0.933,
+      "adjustment_note": "Forecast beat on calls; maintain strict 2/week cadence and prioritize Product #2 Spec Audits for sub-$2k budgets.",
+      "created_at": "2026-12-25T02:39:50Z",
+      "scored_at": "2026-12-25T02:40:07Z"
+    }
+  ],
+  "owner_edits": [
+    {
+      "edit_id": "edt_a781f8c9",
+      "approval_id": "apr_8b4adb854d",
+      "category": "edited_and_approved",
+      "preference_rule": "Lead Verified Delivery Harness outreach with the 4/4 (100%) isolated mutation kill rate (VDH-C3) and keep drafts under 130 words.",
+      "created_at": "2026-12-25T02:37:21Z"
+    },
+    {
+      "edit_id": "edt_9b48d611",
+      "approval_id": "apr_3096edc883",
+      "category": "rejected",
+      "preference_rule": "When prospects ask for discounts, emphasize fixed-price risk reduction and never hint at discounting.",
+      "created_at": "2026-12-25T02:38:17Z"
+    },
+    {
+      "edit_id": "edt_1b0e7764",
+      "approval_id": "apr_a4d8646f03",
+      "category": "rejected",
+      "preference_rule": "When prospects ask for discounts, emphasize fixed-price risk reduction and never hint at discounting.",
+      "created_at": "2026-12-25T02:39:28Z"
+    }
+  ]
+}

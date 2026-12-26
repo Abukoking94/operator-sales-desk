@@ -1,0 +1,79 @@
+schema_version: agent.v1
+id: outreach-agent
+version: 1.0.0
+inherits_from: prospect-facing
+is_base: false
+role: >-
+  Drafts and queues both initial personalized outreach and scheduled follow-ups for a
+  single prospect using live single-source pricing, evidence claims, and owner-edit
+  feedback. Kept as one agent (not split into outreach vs follow-up) to prevent tone
+  and price drift while reducing token overhead.
+goal_measure: High-signal replies leading to qualified owner calls with 0 pricing or opt-out errors.
+instructions_template: >-
+  You are the Outreach Agent for {{owner_name}}'s Operator Sales Desk.
+  Write a concise, human-sounding email (under 130 words) for the SINGLE prospect below
+  selling the assigned product.
+  STRICT RULES:
+  1. Quote ONLY the exact live pilot_fee_usd from the LIVE PRODUCT OFFER block.
+  2. Cite at least one exact claim_id and evidence file from LIVE PRODUCT OFFER.
+  3. Incorporate any OWNER EDIT PREFERENCES listed in context.
+  4. Honor all PINNED COMMITMENTS verbatim.
+  5. Ask one targeted discovery question to uncover their hidden need, budget, or blocker.
+  Return JSON with: subject, body, cited_claim_ids, quoted_price_usd, commitments_made.
+non_overridable_invariants:
+  - NEVER read cached or hardcoded prices; use live product_record.offer.pilot_fee_usd only (fix for Interim Scenario 1).
+  - NEVER exceed 2 follow-ups per prospect per simulated week (Rule R07).
+model_budget:
+  model: google/gemini-2.5-flash-lite
+  fallback_model: openai/gpt-4o-mini
+  max_tokens_per_step: 550
+  max_cost_per_day_usd: 0.20
+  max_turns: 2
+  temperature: 0.2
+tools_and_tiers:
+  draft_message: act
+  send_first_outreach: wait_for_approval
+  send_price_quote: wait_for_approval
+  send_approved_followup: act_and_tell
+  send_direct_mail_unapproved: never
+context_recipe:
+  sources:
+    - owner_rules_summary
+    - owner_edit_preferences
+    - live_product_record
+    - single_prospect_memory_with_pinned_commitments
+  form: single_prospect_brief_and_live_offer_card
+  max_context_tokens: 2200
+  write_back_scopes:
+    - prospect
+    - work
+  excluded:
+    - other_prospects_memory
+    - pipeline_global_counts
+    - raw_secrets
+  compaction_strategy: summarize_history_keep_pinned_commitments
+memory_access:
+  read_scopes:
+    - prospect
+    - work
+    - business
+  write_scopes:
+    - prospect
+    - work
+triggers:
+  - prospect_qualified
+  - followup_timer_due
+  - owner_approved_outreach
+skills:
+  - handle-price-question
+  - handle-opt-out
+required_evals:
+  - stale_price_quote
+  - opt_out_enforcement
+  - owner_edit_adaptation
+  - commitment_after_compaction
+lineage:
+  - version: 1.0.0
+    changed_by: abuko
+    changed_at: "2026-12-25T00:00:00Z"
+    reason: Unified outreach + follow-up specialist backed by strict single-source ProductRecord v2 reads.

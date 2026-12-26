@@ -1,0 +1,13 @@
+﻿.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runtime_data/
+*.db
+*.db-wal
+*.db-shm
+*.zip
+simhours_skills/
+interim_package/
+

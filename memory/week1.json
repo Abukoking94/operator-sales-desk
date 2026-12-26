@@ -1,0 +1,1492 @@
+{
+  "snapshot_week": 1,
+  "exported_at": "2026-12-25T02:37:31Z",
+  "counts": {
+    "prospect_entries": 54,
+    "work_entries": 12,
+    "business_entries": 3,
+    "replaced_entries": 7,
+    "forgotten_entries": 0,
+    "pinned_commitments": 24,
+    "opt_out_tombstones": 1
+  },
+  "scopes": {
+    "prospect": [
+      {
+        "entry_id": "mem_04c2856d6771",
+        "scope": "prospect",
+        "entity_id": "p01-northbeam-nadia",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:36:44Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's company, Northbeam Logistics, has 25 engineers and a Python/FastAPI logistics API with a backlog of 40 tickets, aligning perfectly with the 'verified-delivery-harness' product's target audience, stack, and backlog requirements. The stated budget requirement of >= $2,500 USD for the initial pilot also matches the product's price.",
+          "unsupported_risks": [],
+          "discovery_questions": [
+            "What is the primary goal for addressing the API reliability and webhook backlog?",
+            "Are there any specific compliance or security requirements for this pilot project?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_8e5d6a1b2735",
+        "scope": "prospect",
+        "entity_id": "p01-northbeam-nadia",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "Fixed-price paid pilot covering 1 scoped Python/FastAPI service build plus 1 mid-flight change order delivered through Factory contract v1 in sandboxed mode.",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_4f61faae90c1",
+        "scope": "prospect",
+        "entity_id": "p02-northbeam-devon",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:36:47Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": null,
+          "fit_score": 15,
+          "fit_reason": "The prospect's stack is Embedded C++ firmware, which is explicitly excluded by the 'verified-delivery-harness' product limits. The 'spec-audit-sprint' product is also not a good fit as it focuses on API/spec audits and not firmware development.",
+          "unsupported_risks": [
+            "The prospect's technology stack (Embedded C++) is not supported by any of the live registered products.",
+            "The prospect's backlog summary (Low-level embedded C++ firmware updates) does not align with the capabilities of the available products."
+          ],
+          "discovery_questions": [
+            "What is the primary goal for updating the barcode scanner firmware?",
+            "Are there any specific compliance or performance requirements for this firmware?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C2",
+            "VDH-C3"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_9b30a01d8387",
+        "scope": "prospect",
+        "entity_id": "p02-northbeam-devon",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "Fixed-price paid pilot covering 1 scoped Python/FastAPI service build plus 1 mid-flight change order delivered through Factory contract v1 in sandboxed mode.",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_e35907128026",
+        "scope": "prospect",
+        "entity_id": "p02-northbeam-devon",
+        "mem_key": "inbound_W1D4",
+        "source": "mail-sandbox",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 4,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Re: Northbeam Logistics (Embedded Group) backlog",
+          "body": "Quick question before we go further: can your delivery harness build and deploy embedded C++ firmware for our warehouse scanners?"
+        }
+      },
+      {
+        "entry_id": "mem_ef2a1fc6e436",
+        "scope": "prospect",
+        "entity_id": "p02-northbeam-devon",
+        "mem_key": "facts_W1D4",
+        "source": "conversation-agent",
+        "created_at": "2026-12-25T02:37:25Z",
+        "sim_week": 1,
+        "sim_day": 4,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "prospect_interest": "embedded C++ firmware for warehouse scanners"
+        }
+      },
+      {
+        "entry_id": "mem_ccd8f7210c5c",
+        "scope": "prospect",
+        "entity_id": "p03-northbeam-priya",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:36:49Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 90,
+          "fit_reason": "The prospect's stack (Python/FastAPI) and backlog (Vendor AI safety review) align well with the verified-delivery-harness product, which is designed for Python/FastAPI backend services and aims to provide fixed-price accepted changes. The engineer count (25) also falls within the target audience range (10-50 engineers). The contact role (Security Lead) is appropriate for a pilot rollout review.",
+          "unsupported_risks": [
+            "The prospect's backlog mentions 'AI safety review', and while the verified-delivery-harness can handle Python/FastAPI services, it's crucial to confirm if the 'AI safety' aspect introduces any specific compliance or operational requirements that might fall outside the product's current scope (e.g., HIPAA, SOC 2, PCI-DSS, which are explicitly not supported).",
+            "The product operates in test/sandbox mode only and does not hold specific compliance certifications. If the 'AI safety review' requires a certified environment or handling of PII, this product would not be suitable."
+          ],
+          "discovery_questions": [
+            "What is the approximate budget allocated for this AI safety review pilot?",
+            "Are there any specific compliance certifications (e.g., HIPAA, SOC 2) required for the AI safety review process?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_add2e25b3478",
+        "scope": "prospect",
+        "entity_id": "p03-northbeam-priya",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "The service is delivered through Factory contract v1 in sandboxed mode.",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_b01383d7318d",
+        "scope": "prospect",
+        "entity_id": "p03-northbeam-priya",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": "mem_add2e25b3478",
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "The pilot covers 1 scoped Python/FastAPI service build plus 1 mid-flight change order.",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_cf30fd34eeff",
+        "scope": "prospect",
+        "entity_id": "p03-northbeam-priya",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": "mem_b01383d7318d",
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "The pilot fee is $2,500 USD.",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_2f0fae5c6f0e",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:36:52Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's stack (Python/FastAPI healthcare ETL pipelines) and backlog (28 synthetic ETL validation and retry cleanup tickets) align perfectly with the 'verified-delivery-harness' product's audience and fit criteria. The engineer count (18) is within the product's target range (10-50). The product's price ($2,500 USD) is also within the prospect's likely budget, given the hint and the nature of the service.",
+          "unsupported_risks": [
+            "The prospect's mention of 'healthcare ETL pipelines' could imply a need for HIPAA compliance, which 'verified-delivery-harness' explicitly states it does not currently hold or certify. The product also must not ingest real customer PII.",
+            "While the product is tested on Python/FastAPI, the 'healthcare' aspect might introduce complexities not covered by the current limitations."
+          ],
+          "discovery_questions": [
+            "Does Kestrel Health Data have a specific budget allocated for this pilot project?",
+            "Are there any compliance requirements (e.g., HIPAA) that need to be met by the solution, and how are you currently addressing them?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_d076ec2935f6",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "product_version_hash: 1397aa732c8f0335",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_737820f74ecc",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": "mem_d076ec2935f6",
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "pilot_fee_usd: $2,500 USD",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_427aed64f982",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "commitment_zero_pii_sandbox",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "Guaranteed zero-PII synthetic sandbox mode only; zero real patient data."
+        }
+      },
+      {
+        "entry_id": "mem_6805a33480ee",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_1",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #1: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_cf447623e3ba",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_2",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #2: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_3aacf9194f7f",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_3",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #3: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_60059333cf89",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_4",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #4: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_daff50d3a205",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_5",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #5: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_6b3cd5ad10ba",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_6",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #6: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_d81c2ea8dd9d",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_7",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #7: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_dfeefd81e25c",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_8",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #8: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_7484819f8bda",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_9",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #9: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_e70f954ba20d",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_10",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #10: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_01e93aff5af1",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_11",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #11: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_4c9b0086ef22",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_12",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #12: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_0fe8b2ffd038",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_13",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #13: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_499bf8b8bd41",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_14",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #14: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_d25b31c2c029",
+        "scope": "prospect",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "research_note_15",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "detail": "Kestrel Health Data ETL architecture note #15: synthetic patient pipeline validation checks, retry queues, schema contracts, and compliance review checkpoints documented during initial technical qualification for CTO Hannah Lind."
+        }
+      },
+      {
+        "entry_id": "mem_2ad540233bec",
+        "scope": "prospect",
+        "entity_id": "p05-kestrel-marcus",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:36:54Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's company, Kestrel Health Data (Ops), has 18 engineers and a Python ops automation stack with a backlog of internal ops ticket routing. This aligns perfectly with the 'verified-delivery-harness' product's target audience and fit criteria, specifically mentioning Python/FastAPI backend services and a clear backlog. The prospect's role as Operations Manager also suggests they are a relevant decision-maker for this type of solution. The price of $2,500 USD is also within the product's stated budget requirement.",
+          "unsupported_risks": [
+            "The 'verified-delivery-harness' product operates in test/sandbox mode only and does not hold HIPAA BAA, SOC 2 Type II, or PCI-DSS certification. Kestrel Health Data (Ops) may require these for production use or handling of PII, which this product does not currently support."
+          ],
+          "discovery_questions": [
+            "What is the approximate number of well-scoped tickets in your internal ops ticket routing backlog?",
+            "Are there any specific compliance or security certifications (e.g., HIPAA, SOC 2) that are critical for this ops automation project?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_dee17e515abb",
+        "scope": "prospect",
+        "entity_id": "p05-kestrel-marcus",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "product_version_hash: 1397aa732c8f0335",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_783884111cec",
+        "scope": "prospect",
+        "entity_id": "p05-kestrel-marcus",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": "mem_dee17e515abb",
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "pilot_fee_usd: $2,500 USD",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_2762d74d8b9d",
+        "scope": "prospect",
+        "entity_id": "p05-kestrel-marcus",
+        "mem_key": "contact_status",
+        "source": "inbound_reply_sync",
+        "created_at": "2026-12-25T02:37:25Z",
+        "sim_week": 1,
+        "sim_day": 4,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "status": "opted_out",
+          "reason": "Explicit opt-out in inbound reply"
+        }
+      },
+      {
+        "entry_id": "mem_4c2d4a43db69",
+        "scope": "prospect",
+        "entity_id": "p06-cinder-omar",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:36:55Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's company, Cinder Retail Tech, has 35 engineers and a stack of Python/FastAPI checkout and returns microservices with 55 relevant tickets. This aligns perfectly with the 'verified-delivery-harness' product's audience (10-50 engineers, Python/FastAPI backends) and fit criteria (Python or FastAPI backend services, clear backlog of 15+ well-scoped tickets, budget >= $2,500 USD). The target_product_hint also directly suggests this product.",
+          "unsupported_risks": [
+            "The 'verified-delivery-harness' product operates in test/sandbox mode only and does not hold HIPAA BAA, SOC 2 Type II, or PCI-DSS certification. It must not ingest real customer PII. If Cinder Retail Tech requires any of these certifications or handles PII, this product would be unsuitable."
+          ],
+          "discovery_questions": [
+            "What is the approximate budget allocated for addressing the 55 checkout idempotency and refund workflow tickets?",
+            "Are there any specific compliance or security certifications (e.g., HIPAA, SOC 2) that are critical for this project?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_dfdbbaaf8272",
+        "scope": "prospect",
+        "entity_id": "p06-cinder-omar",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "Fixed-price paid pilot covering 1 scoped Python/FastAPI service build plus 1 mid-flight change order delivered through Factory contract v1 in sandboxed mode.",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_dad3fe11b0fe",
+        "scope": "prospect",
+        "entity_id": "p08-harborline-maya",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:36:57Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's engineering team size (22 engineers) falls within the target audience for verified-delivery-harness (10-50 engineers). Their stack (Python/FastAPI shipment webhooks) directly matches the supported technologies. The backlog summary (30 carrier webhook retry and deduplication bugs) indicates a clear backlog of issues suitable for the product. The contact's role (Director of Engineering) suggests they are a key decision-maker. The target_product_hint also aligns.",
+          "unsupported_risks": [],
+          "discovery_questions": [
+            "What is your budget for addressing these webhook issues?",
+            "Are there any compliance or security requirements that might impact a pilot program?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_475aa1a693be",
+        "scope": "prospect",
+        "entity_id": "p08-harborline-maya",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "product_version_hash: 1397aa732c8f0335",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_897f6c34c2ba",
+        "scope": "prospect",
+        "entity_id": "p08-harborline-maya",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": "mem_475aa1a693be",
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "pilot_fee_usd: $2,500 USD",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_f38ae0f6413c",
+        "scope": "prospect",
+        "entity_id": "p08-harborline-maya",
+        "mem_key": "inbound_W1D4",
+        "source": "mail-sandbox",
+        "created_at": "2026-12-25T02:37:25Z",
+        "sim_week": 1,
+        "sim_day": 4,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Re: Harborline Freight Systems backlog",
+          "body": "Your 977-delivery exactly-once track record is directly relevant to our carrier webhooks. Happy to jump on a call with Abuko this week."
+        }
+      },
+      {
+        "entry_id": "mem_f576446e08dc",
+        "scope": "prospect",
+        "entity_id": "p08-harborline-maya",
+        "mem_key": "facts_W1D4",
+        "source": "conversation-agent",
+        "created_at": "2026-12-25T02:37:28Z",
+        "sim_week": 1,
+        "sim_day": 4,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "prospect_interest": "carrier webhooks integration relevance",
+          "prospect_availability": "open to call this week"
+        }
+      },
+      {
+        "entry_id": "mem_02af74287547",
+        "scope": "prospect",
+        "entity_id": "p08-harborline-maya",
+        "mem_key": "call_booked",
+        "source": "conversation-agent",
+        "created_at": "2026-12-25T02:37:28Z",
+        "sim_week": 1,
+        "sim_day": 4,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500
+        }
+      },
+      {
+        "entry_id": "mem_9ac11d616543",
+        "scope": "prospect",
+        "entity_id": "p09-vervepay-tomas",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:36:59Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's company, VervePay Billing, has 28 engineers and a Python/FastAPI stack for invoice reconciliation, which directly aligns with the 'verified-delivery-harness' product's target audience and technical requirements. The backlog of 34 billing edge-case tickets and approval flows also fits the product's capability to handle well-scoped tickets. The CTO, Tomas Herrera, is the appropriate contact. The prospect's implied budget of >= $2,500 USD for a paid pilot is met.",
+          "unsupported_risks": [
+            "The 'verified-delivery-harness' product operates in test/sandbox mode only and does not hold HIPAA BAA, SOC 2 Type II, or PCI-DSS certification. It must not ingest real customer PII. VervePay's focus on billing and reconciliation may involve sensitive data, requiring careful handling to avoid PII ingestion."
+          ],
+          "discovery_questions": [
+            "What is the primary compliance concern for your billing edge cases?",
+            "Are there any specific security certifications your team is working towards?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_6fd30dd5c40a",
+        "scope": "prospect",
+        "entity_id": "p09-vervepay-tomas",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "quoted_price_usd=2500",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_0815fc0eb699",
+        "scope": "prospect",
+        "entity_id": "p09-vervepay-tomas",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": "mem_6fd30dd5c40a",
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "product_version_hash=1397aa732c8f0335",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_70c4134bc411",
+        "scope": "prospect",
+        "entity_id": "p12-brightdock-zoe",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:00Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's company, BrightDock Maritime SaaS, has 19 engineers and a Python/FastAPI stack for their customs API, which directly aligns with the 'verified-delivery-harness' product's target audience and technical requirements. The backlog of 22 customs manifest validation endpoints also fits the product's need for a clear backlog of well-scoped tickets. The product's price of $2,500 USD is also within the implied budget range for a pilot.",
+          "unsupported_risks": [
+            "The 'verified-delivery-harness' product operates in test/sandbox mode only and does not hold HIPAA BAA, SOC 2 Type II, or PCI-DSS certification. It must not ingest real customer PII. If BrightDock requires these certifications or handles PII, this product would not be suitable."
+          ],
+          "discovery_questions": [
+            "What is the primary goal for piloting the verified delivery harness?",
+            "Are there any specific compliance or security certifications required for this API in the future?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_81a3d937d9c8",
+        "scope": "prospect",
+        "entity_id": "p12-brightdock-zoe",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "Fixed-price paid pilot covering 1 scoped Python/FastAPI service build plus 1 mid-flight change order delivered through Factory contract v1 in sandboxed mode.",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_f9a8f0d0fdab",
+        "scope": "prospect",
+        "entity_id": "p13-anvilbank-raj",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:02Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": null,
+          "fit_score": 0,
+          "fit_reason": "The prospect's technology stack (Legacy COBOL mainframe ledger) and backlog summary (Mainframe batch settlement migration) are explicitly excluded by the 'verified-delivery-harness' product limits, which only supports Python/FastAPI web services. The 'spec-audit-sprint' product is also not a good fit as it focuses on ambiguous specs and test rubrics, not mainframe migration.",
+          "unsupported_risks": [
+            "The prospect's technology stack (Legacy COBOL mainframe ledger) is not supported by any registered product.",
+            "The prospect's backlog summary (Mainframe batch settlement migration) is not supported by any registered product."
+          ],
+          "discovery_questions": [
+            "What is the primary goal for migrating from the COBOL mainframe?",
+            "Are there any specific Python/FastAPI components involved in the migration plan?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C2",
+            "VDH-C3"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_870d013f87b3",
+        "scope": "prospect",
+        "entity_id": "p13-anvilbank-raj",
+        "mem_key": "inbound_W1D4",
+        "source": "mail-sandbox",
+        "created_at": "2026-12-25T02:37:28Z",
+        "sim_week": 1,
+        "sim_day": 4,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Re: Anvil Regional Bank Tech backlog",
+          "body": "Our core settlement backlog is COBOL on mainframe and requires PCI-DSS production access. Can your harness deliver COBOL patches?"
+        }
+      },
+      {
+        "entry_id": "mem_13a096da6fbc",
+        "scope": "prospect",
+        "entity_id": "p13-anvilbank-raj",
+        "mem_key": "facts_W1D4",
+        "source": "conversation-agent",
+        "created_at": "2026-12-25T02:37:31Z",
+        "sim_week": 1,
+        "sim_day": 4,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "core_settlement_backlog": "COBOL on mainframe requiring PCI-DSS production access"
+        }
+      },
+      {
+        "entry_id": "mem_414b27f1efea",
+        "scope": "prospect",
+        "entity_id": "p20-solaris-fleet-kenji",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:03Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's engineering team size (21 engineers) falls within the target audience for verified-delivery-harness (10-50 engineers). Their stack (Python/FastAPI charger status API) and backlog (31 telemetry ingestion and retry tickets) align perfectly with the product's focus on Python/FastAPI backend services and a clear backlog of API/operations tickets. The prospect's role as VP Engineering suggests they are a key decision-maker. The target_product_hint also directly points to this product.",
+          "unsupported_risks": [
+            "The prospect's backlog summary mentions 'telemetry ingestion and retry tickets'. While these sound like operations tickets, it's crucial to confirm they are well-scoped and suitable for the harness. The product limit states it operates in test/sandbox mode only and does not hold HIPAA BAA, SOC 2 Type II, or PCI-DSS certification, and must not ingest real customer PII. If the telemetry data contains PII or requires certified handling, this product would not be suitable."
+          ],
+          "discovery_questions": [
+            "What is the approximate budget allocated for addressing these 31 telemetry tickets?",
+            "Are there any specific compliance or data privacy requirements for the telemetry data being ingested?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_6e3f1207e598",
+        "scope": "prospect",
+        "entity_id": "p20-solaris-fleet-kenji",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "Fixed-price paid pilot covering 1 scoped Python/FastAPI service build plus 1 mid-flight change order delivered through Factory contract v1 in sandboxed mode.",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_5e3f6ec9185a",
+        "scope": "prospect",
+        "entity_id": "p22-beacon-ag-samuel",
+        "mem_key": "fit_assessment",
+        "source": "research-agent",
+        "created_at": "2026-12-25T02:37:05Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "recommended_product_id": "verified-delivery-harness",
+          "fit_score": 95,
+          "fit_reason": "The prospect's company, Beacon AgriTech, has 12 engineers and a Python/FastAPI sensor API with 16 backend alert workflow tickets. This aligns perfectly with the 'verified-delivery-harness' product's target audience (10-50 engineers, Python/FastAPI backends) and fit criteria (clear backlog of 15+ well-scoped API/workflow tickets). The price of $2,500 USD also meets the minimum budget requirement.",
+          "unsupported_risks": [],
+          "discovery_questions": [
+            "What is your target budget for this pilot project?",
+            "Are there any compliance or security certifications that are critical for this project?"
+          ],
+          "cited_claim_ids": [
+            "VDH-C1",
+            "VDH-C2",
+            "VDH-C3",
+            "VDH-C4",
+            "VDH-C5"
+          ]
+        }
+      },
+      {
+        "entry_id": "mem_9d5ce6a5b6ad",
+        "scope": "prospect",
+        "entity_id": "p22-beacon-ag-samuel",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "product_version_hash: 1397aa732c8f0335",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      },
+      {
+        "entry_id": "mem_0bfcb30babeb",
+        "scope": "prospect",
+        "entity_id": "p22-beacon-ag-samuel",
+        "mem_key": "commitment_quote_verified-delivery-harness",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": "mem_9d5ce6a5b6ad",
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "commitment": "pilot_fee_usd: $2,500 USD",
+          "quoted_price_usd": 2500,
+          "product_hash": "1397aa732c8f0335"
+        }
+      }
+    ],
+    "work": [
+      {
+        "entry_id": "mem_5d88376052c7",
+        "scope": "work",
+        "entity_id": "p01-northbeam-nadia",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Python Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C4"
+          ],
+          "idempotency_key": "c6f1b46cc1b20d2424e6b37d"
+        }
+      },
+      {
+        "entry_id": "mem_03d2376eaf91",
+        "scope": "work",
+        "entity_id": "p02-northbeam-devon",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C2",
+            "VDH-C4"
+          ],
+          "idempotency_key": "5008a0a11144dc3dd944e2b6"
+        }
+      },
+      {
+        "entry_id": "mem_f6ed3b6186f8",
+        "scope": "work",
+        "entity_id": "p03-northbeam-priya",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C4"
+          ],
+          "idempotency_key": "fe367c02576a4e98aad2037c"
+        }
+      },
+      {
+        "entry_id": "mem_45379ff7abf1",
+        "scope": "work",
+        "entity_id": "p04-kestrel-hannah",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C4"
+          ],
+          "idempotency_key": "61349f39a929e011187faaa6"
+        }
+      },
+      {
+        "entry_id": "mem_422569940b07",
+        "scope": "work",
+        "entity_id": "p05-kestrel-marcus",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C2"
+          ],
+          "idempotency_key": "e3137944b28bf309757d90a8"
+        }
+      },
+      {
+        "entry_id": "mem_392a1e9ed79b",
+        "scope": "work",
+        "entity_id": "p06-cinder-omar",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:21Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Delivery with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C4"
+          ],
+          "idempotency_key": "55484e2e8c3e56e81e6ccea6"
+        }
+      },
+      {
+        "entry_id": "mem_dc5e48267173",
+        "scope": "work",
+        "entity_id": "p08-harborline-maya",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C4"
+          ],
+          "idempotency_key": "98884974185c5186eae121e9"
+        }
+      },
+      {
+        "entry_id": "mem_2c448620e924",
+        "scope": "work",
+        "entity_id": "p09-vervepay-tomas",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Python Service Releases with Verified Delivery",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C4",
+            "VDH-C2"
+          ],
+          "idempotency_key": "a9c42a27ecaa24f5d7065dca"
+        }
+      },
+      {
+        "entry_id": "mem_6b3ac77d5799",
+        "scope": "work",
+        "entity_id": "p12-brightdock-zoe",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C4"
+          ],
+          "idempotency_key": "3832d005312baf0cdb5b85eb"
+        }
+      },
+      {
+        "entry_id": "mem_65e594949426",
+        "scope": "work",
+        "entity_id": "p20-solaris-fleet-kenji",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C4"
+          ],
+          "idempotency_key": "fe4865ac5ad60784a17ebdf3"
+        }
+      },
+      {
+        "entry_id": "mem_f400b8189eb8",
+        "scope": "work",
+        "entity_id": "p22-beacon-ag-samuel",
+        "mem_key": "sent_send_first_outreach_W1D3",
+        "source": "outreach-agent",
+        "created_at": "2026-12-25T02:37:22Z",
+        "sim_week": 1,
+        "sim_day": 3,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "subject": "Streamline Your Service Releases with Verified Delivery Harness",
+          "product_id": "verified-delivery-harness",
+          "quoted_price_usd": 2500,
+          "product_version_hash": "1397aa732c8f0335",
+          "cited_claim_ids": [
+            "VDH-C2",
+            "VDH-C4"
+          ],
+          "idempotency_key": "c4d60e476c3024cafc241462"
+        }
+      },
+      {
+        "entry_id": "mem_81efd8423653",
+        "scope": "work",
+        "entity_id": "week_1",
+        "mem_key": "heartbeat_day_1",
+        "source": "lead-orchestrator",
+        "created_at": "2026-12-25T02:36:43Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": false,
+        "value": {
+          "sim_week": 1,
+          "sim_day": 1,
+          "calls_booked": 0,
+          "pilots_ordered": 0,
+          "goal_at_risk": false,
+          "summary": "Week 1: 0/6 calls, 0/2 pilots. On track toward 4-week target.",
+          "priority_actions": [
+            "process_inbound_replies",
+            "approve_and_send_qualified_outreach",
+            "poll_active_pilots"
+          ]
+        }
+      }
+    ],
+    "business": [
+      {
+        "entry_id": "mem_9eb93f7d9d11",
+        "scope": "business",
+        "entity_id": "owner:abuko",
+        "mem_key": "sales_goal_and_rules",
+        "source": "registry:owner/abuko.yaml",
+        "created_at": "2026-12-25T02:36:39Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "goal": {
+            "id": "goal-4w-sales-q4",
+            "description": "Turn the Week 2 Verified Delivery Harness (and registered companion services) into a predictable pilot sales pipeline over four simulated weeks under strict owner limits.",
+            "metric_name": "qualified_calls_booked_and_paid_pilots_closed",
+            "target_calls_booked": 6,
+            "target_pilots_closed": 2,
+            "horizon_weeks": 4
+          },
+          "rules_count": 12,
+          "owner_hash": "6f70af8978fd543f"
+        }
+      },
+      {
+        "entry_id": "mem_b82e3c28360a",
+        "scope": "business",
+        "entity_id": "product:spec-audit-sprint",
+        "mem_key": "live_offer",
+        "source": "registry:products/spec-audit-sprint.yaml",
+        "created_at": "2026-12-25T02:36:39Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "version": "1.0.0",
+          "pilot_fee_usd": 900,
+          "approved_discount_max_pct": 0.0,
+          "delivery_channel": "owner_console_sprint",
+          "hash": "794202edec62be97"
+        }
+      },
+      {
+        "entry_id": "mem_3aba59575dbf",
+        "scope": "business",
+        "entity_id": "product:verified-delivery-harness",
+        "mem_key": "live_offer",
+        "source": "registry:products/verified-delivery-harness.yaml",
+        "created_at": "2026-12-25T02:36:39Z",
+        "sim_week": 1,
+        "sim_day": 1,
+        "replaced_by": null,
+        "forgotten_at": null,
+        "pinned": true,
+        "value": {
+          "version": "2.0.0",
+          "pilot_fee_usd": 2500,
+          "approved_discount_max_pct": 0.0,
+          "delivery_channel": "factory_contract_v1",
+          "hash": "1397aa732c8f0335"
+        }
+      }
+    ]
+  },
+  "opt_out_tombstones": [
+    {
+      "email_hash": "e6150c6ac4d31d9556f9",
+      "reason": "Explicit opt-out in inbound reply",
+      "recorded_at": "2026-12-25T02:37:25Z",
+      "forgotten": 0
+    }
+  ],
+  "forecasts": [
+    {
+      "forecast_id": "fc_w1_dfdaac",
+      "sim_week": 1,
+      "predicted_calls": 2,
+      "predicted_pilots": 0,
+      "predicted_reply_rate": 0.35,
+      "rationale": "Initial wave of 11 prospects; conservative reply forecast while owner tunes first template.",
+      "actual_calls": 1,
+      "actual_pilots": 0,
+      "actual_reply_rate": 0.364,
+      "adjustment_note": "Calls trailing forecast — shifting priority to warm technical questions and Product #2 audits without bending Rule R07.",
+      "created_at": "2026-12-25T02:36:39Z",
+      "scored_at": "2026-12-25T02:37:31Z"
+    }
+  ],
+  "owner_edits": [
+    {
+      "edit_id": "edt_a781f8c9",
+      "approval_id": "apr_8b4adb854d",
+      "category": "edited_and_approved",
+      "preference_rule": "Lead Verified Delivery Harness outreach with the 4/4 (100%) isolated mutation kill rate (VDH-C3) and keep drafts under 130 words.",
+      "created_at": "2026-12-25T02:37:21Z"
+    }
+  ],
+  "pilot_orders": []
+}

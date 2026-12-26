@@ -1,0 +1,41 @@
+{
+  "measured_with_live_llm": true,
+  "tasks_evaluated": 3,
+  "architectures": {
+    "single_monolith": {
+      "agents": 1,
+      "total_prompt_tokens": 11111,
+      "total_completion_tokens": 235,
+      "total_cost_usd": 0.001595,
+      "avg_context_tokens_per_step": 3703.7,
+      "cross_prospect_isolation": false,
+      "tool_privilege_separation": false
+    },
+    "chosen_5_agent_split": {
+      "agents": 5,
+      "total_prompt_tokens": 251,
+      "total_completion_tokens": 142,
+      "total_cost_usd": 0.000253,
+      "avg_context_tokens_per_step": 83.7,
+      "cross_prospect_isolation": true,
+      "tool_privilege_separation": true,
+      "outreach_and_followup_unified": true
+    },
+    "oversplit_6_agent": {
+      "agents": 6,
+      "total_prompt_tokens": 470,
+      "total_completion_tokens": 362,
+      "total_cost_usd": 0.000363,
+      "avg_context_tokens_per_step": 156.7,
+      "cross_prospect_isolation": true,
+      "tool_privilege_separation": true,
+      "outreach_and_followup_unified": false
+    }
+  },
+  "measured_effects": {
+    "prompt_token_reduction_vs_monolith_pct": 97.7,
+    "cost_reduction_vs_monolith_pct": 84.1,
+    "oversplit_extra_token_overhead_pct": 87.3,
+    "conclusion": "Our 5-agent split cut prompt tokens by 97.7% and LLM cost by 84.1% vs a single monolith while adding strict cross-prospect isolation and tool-privilege separation; keeping initial outreach and follow-ups unified inside outreach-agent avoided 87.3% extra handoff token overhead with zero loss in safety."
+  }
+}
