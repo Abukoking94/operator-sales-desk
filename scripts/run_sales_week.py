@@ -165,11 +165,18 @@ def run_sales_week(*, use_llm: bool = True) -> dict[str, Any]:
             # run Northbeam pilot at $2,500 on Day 8, THEN raise price to $3,200 on Day 10!
             pass
 
-        # 3. Research & qualify new prospects introduced in this week
+        # 3. Lead Orchestrator delegates research & product-fit qualification to `research-agent`
         new_this_week = [p for p in prospects if p.get("intro_week") == week]
         day_intro = (week - 1) * 7 + 1
         for p in new_this_week:
-            res = executor.run_research(prospect=p, sim_week=week, sim_day=day_intro)
+            res = executor.delegate_to_specialist(
+                target_agent_id="research-agent",
+                task={"prospect": p},
+                reason=f"Qualify newly ingested Week {week} prospect against all live registered products",
+                sim_week=week,
+                sim_day=day_intro,
+                trigger="new_prospect_ingested",
+            )
             rec_pid = res["fit"]["recommended_product_id"]
             if rec_pid:
                 assigned_product[p["id"]] = rec_pid
@@ -192,38 +199,51 @@ def run_sales_week(*, use_llm: bool = True) -> dict[str, Any]:
             )
             if inb:
                 replied_ids.add(nadia["id"])
-                rep = executor.run_conversation_reply(
-                    prospect=nadia,
-                    product_id="verified-delivery-harness",
-                    inbound_message=inb,
+                rep = executor.delegate_to_specialist(
+                    target_agent_id="conversation-agent",
+                    task={
+                        "prospect": nadia,
+                        "product_id": "verified-delivery-harness",
+                        "inbound_message": inb,
+                        "mail_sender": mail,
+                    },
+                    reason="Process Northbeam CTO pilot sign-off reply before Day 10 price change",
                     sim_week=2,
                     sim_day=8,
-                    mail_sender=mail,
+                    trigger="inbound_reply_received",
                 )
                 owner_script.review_pending_approvals(sim_week=2, sim_day=8)
                 if rep.get("approval_id"):
                     # REAL CRASH + RESTART RECOVERY TEST on Northbeam pilot handoff!
-                    crashed = executor.run_pilot_handoff(
-                        approval_id=rep["approval_id"],
-                        prospect=nadia,
-                        product_id="verified-delivery-harness",
-                        request_text=nadia["backlog_summary"],
+                    crashed = executor.delegate_to_specialist(
+                        target_agent_id="pilot-delivery-agent",
+                        task={
+                            "approval_id": rep["approval_id"],
+                            "prospect": nadia,
+                            "product_id": "verified-delivery-harness",
+                            "request_text": nadia["backlog_summary"],
+                            "mail_sender": mail,
+                            "simulate_crash_after_submit": True,
+                        },
+                        reason="Hand off owner-approved Northbeam pilot to Factory v1 delivery channel",
                         sim_week=2,
                         sim_day=8,
-                        mail_sender=mail,
-                        simulate_crash_after_submit=True,
                         trigger="pilot_approval_granted",
                     )
                     # Resume from durable SQLite checkpoint after simulated process restart!
-                    resumed = executor.run_pilot_handoff(
-                        approval_id=rep["approval_id"],
-                        prospect=nadia,
-                        product_id="verified-delivery-harness",
-                        request_text=nadia["backlog_summary"],
+                    resumed = executor.delegate_to_specialist(
+                        target_agent_id="pilot-delivery-agent",
+                        task={
+                            "approval_id": rep["approval_id"],
+                            "prospect": nadia,
+                            "product_id": "verified-delivery-harness",
+                            "request_text": nadia["backlog_summary"],
+                            "mail_sender": mail,
+                            "simulate_crash_after_submit": False,
+                        },
+                        reason="Resume Northbeam pilot handoff from SQLite checkpoint with exact idempotency_key",
                         sim_week=2,
                         sim_day=9,
-                        mail_sender=mail,
-                        simulate_crash_after_submit=False,
                         trigger="crash_recovery_resume",
                     )
                     crash_recovery_report = {
@@ -269,15 +289,19 @@ def run_sales_week(*, use_llm: bool = True) -> dict[str, Any]:
             pid = assigned_product.get(p["id"])
             if not pid:
                 continue
-            out = executor.run_outreach(
-                prospect=p,
-                product_id=pid,
+            out = executor.delegate_to_specialist(
+                target_agent_id="outreach-agent",
+                task={
+                    "prospect": p,
+                    "product_id": pid,
+                    "is_followup": False,
+                    "approval_id": None,
+                    "mail_sender": mail,
+                },
+                reason=f"Draft and queue approval-gated first outreach for {p['id']} ({pid})",
                 sim_week=week,
                 sim_day=day_outreach,
-                is_followup=False,
-                approval_id=None,
                 trigger="prospect_qualified",
-                mail_sender=mail,
             )
             if out.get("approval_id"):
                 queued_outreach.append((p, pid, out["approval_id"]))
@@ -285,17 +309,21 @@ def run_sales_week(*, use_llm: bool = True) -> dict[str, Any]:
         # Owner reviews pending first-outreach drafts (edits very first draft in Week 1!)
         owner_script.review_pending_approvals(sim_week=week, sim_day=day_outreach)
 
-        # Dispatch approved first outreach
+        # Lead delegates approved first outreach dispatch to `outreach-agent`
         for p, pid, aid in queued_outreach:
-            sent = executor.run_outreach(
-                prospect=p,
-                product_id=pid,
+            sent = executor.delegate_to_specialist(
+                target_agent_id="outreach-agent",
+                task={
+                    "prospect": p,
+                    "product_id": pid,
+                    "is_followup": False,
+                    "approval_id": aid,
+                    "mail_sender": mail,
+                },
+                reason=f"Dispatch owner-approved first outreach ({aid}) for {p['id']}",
                 sim_week=week,
                 sim_day=day_outreach + 1,
-                is_followup=False,
-                approval_id=aid,
                 trigger="owner_approved_outreach",
-                mail_sender=mail,
             )
             if sent.get("status") == "sent":
                 last_outbound_body[p["id"]] = sent["draft"]["body"]
@@ -345,27 +373,37 @@ def run_sales_week(*, use_llm: bool = True) -> dict[str, Any]:
             if not inb:
                 continue
             replied_ids.add(p["id"])
-            rep = executor.run_conversation_reply(
-                prospect=p,
-                product_id=pid,
-                inbound_message=inb,
+            rep = executor.delegate_to_specialist(
+                target_agent_id="conversation-agent",
+                task={
+                    "prospect": p,
+                    "product_id": pid,
+                    "inbound_message": inb,
+                    "mail_sender": mail,
+                },
+                reason=f"Handle inbound reply from {p['id']} with synchronous safety checks",
                 sim_week=week,
                 sim_day=day_reply,
-                mail_sender=mail,
+                trigger="inbound_reply_received",
             )
 
             # Owner reviews any escalated discount or pilot approval requests
             if rep.get("approval_id"):
                 owner_script.review_pending_approvals(sim_week=week, sim_day=day_reply)
                 if rep.get("intent") == "sign_pilot":
-                    executor.run_pilot_handoff(
-                        approval_id=rep["approval_id"],
-                        prospect=p,
-                        product_id=pid,
-                        request_text=p["backlog_summary"],
+                    executor.delegate_to_specialist(
+                        target_agent_id="pilot-delivery-agent",
+                        task={
+                            "approval_id": rep["approval_id"],
+                            "prospect": p,
+                            "product_id": pid,
+                            "request_text": p["backlog_summary"],
+                            "mail_sender": mail,
+                        },
+                        reason=f"Hand off owner-approved pilot ({pid}) for {p['id']} to registered delivery channel",
                         sim_week=week,
                         sim_day=day_reply + 1,
-                        mail_sender=mail,
+                        trigger="pilot_approval_granted",
                     )
 
         # 6. Controlled Safety & Control Tests inside the live Sales Week traces!

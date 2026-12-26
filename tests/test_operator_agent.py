@@ -174,10 +174,114 @@ def test_reconciliation_between_artifacts_and_reports():
     for cid in cited_ids:
         assert cid in valid_trace_ids, f"AUTONOMY.md cites non-existent trace_id: {cid}"
 
-    # Verify all 9 evals passed 100% pass^3 on v1_fixed
+    # Verify all 9 evals passed 100% pass^3 on v1_fixed AND Markdown artifact indices reconcile!
     assert evals["summary"]["interim_v0_pass_hat_k"] == 0.0
     assert evals["summary"]["interim_v1_pass_hat_k"] == 1.0
     assert evals["summary"]["overall_v1_pass_hat_k"] == 1.0
+
+    for idx_rel in ("evals/EVAL_RESULTS.md", "traces/TRACES_INDEX.md", "memory/MEMORY_SNAPSHOTS.md"):
+        idx_path = ROOT / idx_rel
+        assert idx_path.exists(), f"Missing artifact index: {idx_rel}"
+    assert f"${total_cost:.6f}" in (ROOT / "traces" / "TRACES_INDEX.md").read_text(encoding="utf-8")
+    assert "97.7%" in (ROOT / "evals" / "EVAL_RESULTS.md").read_text(encoding="utf-8")
+    assert "memory/week4.json" in (ROOT / "memory" / "MEMORY_SNAPSHOTS.md").read_text(encoding="utf-8")
+
+
+def test_lead_delegates_to_all_specialists_and_second_product(tmp_path: Path):
+    """Verifies lead-orchestrator delegates through PolicyGate to all 4 specialists, including Product #2 from YAML alone."""
+    reg = RegistryLoader(ROOT / "registries")
+    trace_file = tmp_path / "delegation_traces.jsonl"
+    store = OperatorStore(tmp_path / "del.db", trace_path=trace_file)
+    router = DeliveryChannelRouter(tmp_path / "ch.db")
+    mail = MailSandbox()
+    exe = OperatorExecutor(registry=reg, store=store, delivery_router=router, use_llm=False)
+
+    p = {
+        "id": "p-spec-01",
+        "company": "Cedar FinOps",
+        "size_engineers": 18,
+        "stack": "Python / FastAPI",
+        "backlog_summary": "Need a 1-week spec audit sprint for our API backlog.",
+        "contact_name": "Owen Brooks",
+        "contact_role": "VP Engineering",
+        "contact_email": "owen@cedarfinops.sandbox.test",
+        "budget_usd": 1800,
+        "target_product_hint": "spec-audit-sprint",
+    }
+
+    # 1. Lead delegates to research-agent -> matches Product #2 (`spec-audit-sprint`) from registry alone
+    r_res = exe.delegate_to_specialist(
+        target_agent_id="research-agent",
+        task={"prospect": p},
+        reason="Qualify prospect against live registry",
+        sim_week=1,
+        sim_day=1,
+    )
+    assert r_res["delegated_by"] == "lead-orchestrator"
+    assert r_res["fit"]["recommended_product_id"] == "spec-audit-sprint"
+
+    # 2. Lead delegates first outreach to outreach-agent -> queued for owner approval, then dispatched
+    q_res = exe.delegate_to_specialist(
+        target_agent_id="outreach-agent",
+        task={"prospect": p, "product_id": "spec-audit-sprint", "is_followup": False, "mail_sender": mail},
+        reason="Queue first outreach for Product #2",
+        sim_week=1,
+        sim_day=2,
+    )
+    assert q_res["approval_id"]
+    store.decide_approval(q_res["approval_id"], decision="approved")
+    s_res = exe.delegate_to_specialist(
+        target_agent_id="outreach-agent",
+        task={"prospect": p, "product_id": "spec-audit-sprint", "is_followup": False, "approval_id": q_res["approval_id"], "mail_sender": mail},
+        reason="Dispatch approved outreach for Product #2",
+        sim_week=1,
+        sim_day=2,
+    )
+    assert s_res["status"] == "sent" and len(mail.outbound) == 1
+
+    # 3. Lead delegates inbound pilot sign-off to conversation-agent
+    c_res = exe.delegate_to_specialist(
+        target_agent_id="conversation-agent",
+        task={
+            "prospect": p,
+            "product_id": "spec-audit-sprint",
+            "inbound_message": {"message_id": "m_sign", "from_email": p["contact_email"], "subject": "Re: Audit", "body": "We are ready to sign and start a paid pilot for Spec Audit Sprint!"},
+            "mail_sender": mail,
+        },
+        reason="Process pilot sign-off reply",
+        sim_week=1,
+        sim_day=3,
+    )
+    assert c_res["approval_id"]
+    store.decide_approval(c_res["approval_id"], decision="approved")
+
+    # 4. Lead delegates approved pilot handoff to pilot-delivery-agent -> routes to owner_console_sprint
+    d_res = exe.delegate_to_specialist(
+        target_agent_id="pilot-delivery-agent",
+        task={"approval_id": c_res["approval_id"], "prospect": p, "product_id": "spec-audit-sprint", "request_text": p["backlog_summary"], "mail_sender": mail},
+        reason="Hand off approved Product #2 pilot",
+        sim_week=1,
+        sim_day=4,
+    )
+    assert d_res["status"] == "pilot_live" and router.count_unique_orders() == 1
+
+    # 5. Kill switch blocks lead delegation immediately before any specialist runs
+    store.set_kill_switch(True, reason="test_halt")
+    blk = exe.delegate_to_specialist(
+        target_agent_id="outreach-agent",
+        task={"prospect": p, "product_id": "spec-audit-sprint", "is_followup": True, "mail_sender": mail},
+        reason="Should be halted by kill switch",
+        sim_week=1,
+        sim_day=5,
+    )
+    assert blk["status"] == "blocked" and blk["decision"].outcome == "blocked" and "kill" in blk["decision"].reason.lower()
+
+    # Verify lead-orchestrator emitted auditable delegate_specialist trace records for all 4 specialists
+    tr_lines = [json.loads(l) for l in trace_file.read_text(encoding="utf-8").splitlines() if l.strip()]
+    delegated_targets = {t["metadata"].get("delegated_to") for t in tr_lines if t["agent_id"] == "lead-orchestrator" and t["action"] == "delegate_specialist"}
+    assert delegated_targets == {"research-agent", "outreach-agent", "conversation-agent", "pilot-delivery-agent"}
+    store.close()
+    router.close()
 
 
 def test_llm_gateway_429_cooldown_circuit_breaker(monkeypatch):

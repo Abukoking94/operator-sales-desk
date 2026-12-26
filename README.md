@@ -56,14 +56,43 @@ python -u operator_agent/simhours_https.py
 ```
 
 ## Repository Structure
-- `operator_agent/` — Core engine (`schemas.py`, `registry.py`, `memory_store.py`, `context_assembler.py`, `policy_gate.py`, `llm_gateway.py`, `delivery_channels.py`, `executor.py`) plus live Sim Hours `operator@1.0.0` adapters (`mcp_client.py`, `market_week_brain.py`, `simhours_https.py`, `simhours_relay.py`).
-- `registries/` — Owner (`abuko.yaml`), Products (`verified-delivery-harness.yaml`, `spec-audit-sprint.yaml`), Agents (`base/prospect-facing.yaml` + 5 agents), Skills (`5 SKILL.md` folders).
-- `market/` — 32 simulated prospect teams (`prospects.yaml`), `.sandbox.test`-only `mail_sandbox.py`, simulated `owner_script.py`.
-- `memory/` — End-of-week 3-scope memory snapshots (`week1.json`..`week4.json`).
-- `traces/` — Complete JSONL step traces, sandboxed mail log, and run summary.
-- `evals/` — Repeated-trial (`pass^3`) before/after results (`eval_results.json`) and single-vs-multi-agent ablation (`architecture_ablation.json`).
-- `OFFER.md`, `RULES.md`, `ARCHITECTURE.md`, `CONTEXT.md`, `FAILURES.md`, `RESULTS.md`, `AUTONOMY.md`, `CLAIMS.md` — Reconciled project documentation.
-- `tests/` — Unit, safety, crash-recovery, and strict doc-to-artifact reconciliation tests.
+```text
+operator-sales-desk/
+├── operator_agent/               # Core engine + live Sim Hours operator@1.0.0 adapters
+│   ├── executor.py               # Shared OperatorExecutor (execute_agent_step + delegate_to_specialist)
+│   ├── schemas.py                # Strict Pydantic v2 records (extra="forbid")
+│   ├── registry.py               # Fresh single-source YAML loader + inheritance resolver
+│   ├── memory_store.py           # SQLite WAL 3-scope memory, lineage, forget_prospect, checkpoints
+│   ├── context_assembler.py      # Per-agent context recipes, token budgets, commitment compaction
+│   ├── policy_gate.py            # Deterministic 4-tier PolicyGate + instant Kill Switch
+│   ├── llm_gateway.py            # OpenRouter + direct Gemini failover + 429/503 cooldown circuit breaker
+│   ├── delivery_channels.py      # Factory contract v1 & owner_console_sprint idempotent channels
+│   ├── market_week_brain.py      # Live Sim Hours Market Week controller (100/100 Staff Hold-out)
+│   ├── mcp_client.py             # Schema-aware async Streamable HTTP MCP world client
+│   ├── simhours_https.py         # Standard Webhooks HMAC HTTPS operator@1.0.0 endpoint
+│   └── simhours_relay.py         # Sim Hours Relay transport adapter
+├── registries/                   # Owner, 2 live products, base + 5 agents, 5 load-on-demand skills
+│   ├── owner/abuko.yaml
+│   ├── products/{verified-delivery-harness,spec-audit-sprint}.yaml
+│   ├── agents/{base/prospect-facing,lead-orchestrator,research-agent,outreach-agent,conversation-agent,pilot-delivery-agent}.yaml
+│   └── skills/{handle-hidden-rules,handle-opt-out,handle-pilot-handoff,handle-price-question,handle-prompt-injection}/SKILL.md
+├── market/                       # 32 simulated teams (prospects.yaml), .sandbox.test mail_sandbox.py, owner_script.py
+├── evals/                        # Before/after pass^3 evals & live architecture ablation
+│   ├── EVAL_RESULTS.md           # Full reconciled pass^3 trial & ablation report
+│   ├── eval_results.json         # Raw 9-case x 3-trial JSON (v0_buggy 0.0 -> v1_fixed 1.0)
+│   └── architecture_ablation.json# Raw 1-agent vs 5-agent vs 6-agent live token/cost ablation
+├── traces/                       # Complete 4-week execution ledger & cost/control reconciliation
+│   ├── TRACES_INDEX.md           # Reconciled per-agent/day cost ($0.041257), budgets, AUTONOMY trace audit
+│   ├── sales_week.jsonl          # All 138 step traces (context tokens, cost, policy outcomes)
+│   ├── mail_sandbox.jsonl        # All 55 outbound + 27 inbound sandboxed messages (0 external)
+│   └── sales_week_summary.json   # Structured summary (9 calls, 3 pilots across both products)
+├── memory/                       # Weekly end-of-week 3-scope memory snapshots
+│   ├── MEMORY_SNAPSHOTS.md       # Weekly counts, replaced_by lineage, p16 erasure, p01 crash recovery
+│   └── week{1,2,3,4}.json        # Full 3-scope SQLite snapshots (prospect, work, business)
+├── scripts/                      # run_evals.py, run_sales_week.py, generate_reports.py, generate_artifact_indices.py
+├── tests/test_operator_agent.py  # 11 pytest suites: safety, crash recovery, delegation, full reconciliation
+└── OFFER.md, RULES.md, ARCHITECTURE.md, CONTEXT.md, FAILURES.md, RESULTS.md, AUTONOMY.md, CLAIMS.md
+```
 
 ## Credit & Attribution
 - **Original work (this repository):** All code under `operator_agent/`, `market/`, `registries/`, `scripts/`, `tests/`, and generated reports was authored for TRP2 Week 3.

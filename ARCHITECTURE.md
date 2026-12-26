@@ -1,6 +1,11 @@
 # Architecture (`ARCHITECTURE.md`)
 
-**Operator Sales Desk** is a persistent, schema- and registry-driven multi-agent sales operator built around **one shared executor loop** (`operator_agent/executor.py`) running five schema-defined agents (`registries/agents/`), backed by strict Pydantic v2 registries (`operator_agent/schemas.py`), SQLite WAL checkpoints and 3-scope memory (`operator_agent/memory_store.py`), a per-agent context assembler (`operator_agent/context_assembler.py`), and a deterministic 4-tier policy gate (`operator_agent/policy_gate.py`).
+**Operator Sales Desk** is a persistent, schema- and registry-driven multi-agent sales operator built around **one shared registry-driven executor** (`OperatorExecutor.execute_agent_step()` and `OperatorExecutor.delegate_to_specialist()` in `operator_agent/executor.py`) where `lead-orchestrator` delegates scoped tasks through `PolicyGate` to four schema-defined specialists (`registries/agents/`), backed by strict Pydantic v2 registries (`operator_agent/schemas.py`), SQLite WAL checkpoints and 3-scope memory (`operator_agent/memory_store.py`), a per-agent context assembler (`operator_agent/context_assembler.py`), and a deterministic 4-tier policy gate (`operator_agent/policy_gate.py`).
+
+### Lead-to-Specialist Delegation Flow (`operator_agent/executor.py`)
+1. `lead-orchestrator` loads its own `AgentRecord` (`registries/agents/lead-orchestrator.yaml`) and the live `OwnerRecord` (`registries/owner/abuko.yaml`) fresh from `RegistryLoader`.
+2. `OperatorExecutor.delegate_to_specialist(target_agent_id, task, reason, ...)` evaluates `delegate_specialist` (`act`, halted immediately if Kill Switch is active) through `PolicyGate`, writes an auditable `lead-orchestrator` delegation `TraceRecord` + `work`-scope handoff entry, and invokes `OperatorExecutor.execute_agent_step(agent_id=target_agent_id, ...)`.
+3. `execute_agent_step()` loads the target specialist's `AgentRecord` fresh from YAML and executes it inside its isolated single-prospect context recipe and tool permissions (`test_lead_delegates_to_all_specialists_and_second_product` in `tests/test_operator_agent.py`).
 
 ## 1. Agents, Roles, Models & Tools
 

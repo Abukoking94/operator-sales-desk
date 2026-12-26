@@ -154,6 +154,181 @@ class OperatorExecutor:
         return resp
 
     # ------------------------------------------------------------------
+    # 0. Generic Registry-Driven Agent Dispatch & Lead-to-Specialist Delegation
+    # ------------------------------------------------------------------
+
+    def execute_agent_step(
+        self,
+        *,
+        agent_id: str,
+        task: dict[str, Any],
+        sim_week: int,
+        sim_day: int,
+        trigger: str,
+    ) -> dict[str, Any]:
+        """Single shared registry-driven entrypoint executing any registered AgentRecord."""
+        agent, _ = self.registry.load_agent(agent_id)
+        if agent.is_base:
+            raise ValueError(f"Cannot directly execute base template agent: {agent_id}")
+
+        if agent.id == "lead-orchestrator":
+            return self.run_lead_heartbeat(
+                sim_week=sim_week,
+                sim_day=sim_day,
+                trigger=trigger,
+                pipeline_summary=task.get("pipeline_summary") or {},
+            )
+        if agent.id == "research-agent":
+            return self.run_research(
+                prospect=task["prospect"],
+                sim_week=sim_week,
+                sim_day=sim_day,
+                trigger=trigger,
+            )
+        if agent.id == "outreach-agent":
+            return self.run_outreach(
+                prospect=task["prospect"],
+                product_id=task["product_id"],
+                sim_week=sim_week,
+                sim_day=sim_day,
+                is_followup=bool(task.get("is_followup", False)),
+                approval_id=task.get("approval_id"),
+                trigger=trigger,
+                mail_sender=task.get("mail_sender"),
+            )
+        if agent.id == "conversation-agent":
+            return self.run_conversation_reply(
+                prospect=task["prospect"],
+                product_id=task["product_id"],
+                inbound_message=task["inbound_message"],
+                sim_week=sim_week,
+                sim_day=sim_day,
+                trigger=trigger,
+                mail_sender=task.get("mail_sender"),
+            )
+        if agent.id == "pilot-delivery-agent":
+            return self.run_pilot_handoff(
+                approval_id=task["approval_id"],
+                prospect=task["prospect"],
+                product_id=task["product_id"],
+                request_text=task["request_text"],
+                sim_week=sim_week,
+                sim_day=sim_day,
+                trigger=trigger,
+                mail_sender=task.get("mail_sender"),
+                simulate_crash_after_submit=bool(task.get("simulate_crash_after_submit", False)),
+            )
+        raise ValueError(f"Unsupported specialist agent_id in registry: {agent.id}")
+
+    def delegate_to_specialist(
+        self,
+        *,
+        target_agent_id: str,
+        task: dict[str, Any],
+        reason: str,
+        sim_week: int,
+        sim_day: int,
+        trigger: str = "lead_delegation",
+    ) -> dict[str, Any]:
+        """Lead Orchestrator delegates a scoped task to a registered specialist through PolicyGate.
+
+        Enforces `registries/agents/lead-orchestrator.yaml` (`delegate_specialist: act`,
+        halted immediately when the owner kill switch is active), records an auditable
+        delegation trace from `lead-orchestrator`, persists handoff state in `work` memory,
+        and executes the specialist via `execute_agent_step`.
+        """
+        if target_agent_id == "lead-orchestrator":
+            raise ValueError("lead-orchestrator cannot delegate to itself")
+
+        owner, owner_hash = self.registry.load_owner(self.owner_id)
+        lead_agent, _ = self.registry.load_agent("lead-orchestrator")
+        target_agent, _ = self.registry.load_agent(target_agent_id)
+        if target_agent.is_base:
+            raise ValueError(f"Cannot delegate to base template agent: {target_agent_id}")
+
+        prospect = task.get("prospect") if isinstance(task.get("prospect"), dict) else {}
+        prospect_id = str(prospect.get("id") or task.get("prospect_id") or "") or None
+        product_id = str(task.get("product_id") or "") or None
+
+        decision = self.gate.evaluate(
+            agent=lead_agent,
+            owner=owner,
+            action="delegate_specialist",
+            prospect_id=prospect_id,
+            sim_week=sim_week,
+            sim_day_key=f"W{sim_week}D{sim_day}",
+        )
+
+        tr = self._emit_trace(
+            sim_week=sim_week,
+            sim_day=sim_day,
+            trigger=trigger,
+            agent_id=lead_agent.id,
+            agent_version=lead_agent.version,
+            prospect_id=prospect_id,
+            product_id=product_id,
+            owner_hash=owner_hash,
+            product_hash=None,
+            ctx_sources=["owner_goal_and_rules", "pipeline_state_counts"],
+            ctx_excluded=list(lead_agent.context_recipe.excluded),
+            ctx_tokens=180,
+            ctx_budget=lead_agent.context_recipe.max_context_tokens,
+            compaction=False,
+            skills_loaded=[],
+            model="deterministic-delegation",
+            prompt_tokens=0,
+            completion_tokens=0,
+            cost_usd=0.0,
+            action="delegate_specialist",
+            decision=decision,
+            metadata={
+                "delegated_to": target_agent.id,
+                "delegated_version": target_agent.version,
+                "delegation_reason": reason,
+            },
+        )
+
+        if decision.outcome not in ("allowed", "notified_owner"):
+            return {
+                "status": "blocked",
+                "delegated_to": target_agent.id,
+                "delegation_trace_id": tr.trace_id,
+                "trace_id": tr.trace_id,
+                "decision": decision,
+                "reason": decision.reason,
+            }
+
+        self.store.put_memory(
+            scope="work",
+            entity_id=f"week_{sim_week}",
+            key=f"delegation_{tr.trace_id}",
+            value={
+                "delegated_to": target_agent.id,
+                "prospect_id": prospect_id,
+                "product_id": product_id,
+                "reason": reason,
+                "trigger": trigger,
+            },
+            source="lead-orchestrator",
+            sim_week=sim_week,
+            sim_day=sim_day,
+            replace_existing=True,
+        )
+
+        specialist_res = self.execute_agent_step(
+            agent_id=target_agent.id,
+            task=task,
+            sim_week=sim_week,
+            sim_day=sim_day,
+            trigger=trigger,
+        )
+        if isinstance(specialist_res, dict):
+            specialist_res.setdefault("delegated_by", lead_agent.id)
+            specialist_res.setdefault("delegated_to", target_agent.id)
+            specialist_res.setdefault("delegation_trace_id", tr.trace_id)
+        return specialist_res
+
+    # ------------------------------------------------------------------
     # 1. Lead Orchestrator Step (Planning, Forecast, Goal-at-Risk Check)
     # ------------------------------------------------------------------
 
